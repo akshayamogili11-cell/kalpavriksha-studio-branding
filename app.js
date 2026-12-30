@@ -1045,12 +1045,12 @@ async function renderStorefront() {
     { label: "Contact", href: `#${escapeAttr(sectionFor("contact")?.id || "shop")}` },
     { label: "Custom Order", href: "#custom-orders", className: "button button-primary nav-order-link" }
   ];
-  $("#site-navigation").innerHTML = `${navigation.map(item => `<a class="${item.className || ""}" href="${item.href}">${item.label}</a>`).join("")}<button type="button" class="nav-admin-link" id="nav-admin-link">Studio Admin</button>`;
+  $("#site-navigation").innerHTML = `${navigation.map(item => `<a class="${item.className || ""}" href="${item.href}">${item.label}</a>`).join("")}<!-- -->`;
   $$("#site-navigation a").forEach(link => link.addEventListener("click", () => {
     $("#site-navigation").classList.remove("open");
     $("#mobile-nav-toggle").setAttribute("aria-expanded", "false");
   }));
-  $("#nav-admin-link").addEventListener("click", () => {
+  $("#nav-admin-link")?.addEventListener("click", () => {
     $("#site-navigation").classList.remove("open");
     $("#mobile-nav-toggle").setAttribute("aria-expanded", "false");
     if (adminUnlocked) renderAdmin(currentPage);
@@ -1141,7 +1141,7 @@ async function showLogin() {
   $("#admin-app").hidden = false;
   document.body.classList.add("admin-mode");
   $("#admin-app").innerHTML = `<section class="login-wrap"><div class="login-card"><span class="eyebrow">Kalpavriksha Studio</span><h2>${cloudLogin ? "Admin sign in" : credential ? "Welcome back" : "Set your admin password"}</h2><p class="muted">${cloudLogin ? "Sign in with the Firebase admin account created for your studio." : credential ? "Enter your local admin password to manage your studio." : "Create a password to gate this dashboard on this browser."}</p><form id="login-form" class="form-grid">${cloudLogin ? `<div class="field full"><label for="admin-email">Admin email</label><input id="admin-email" type="email" required autocomplete="username"></div><div class="field full"><label for="admin-password">Admin password</label><input id="admin-password" type="password" required autocomplete="current-password"></div>` : `<div class="field full"><label for="admin-password">${credential ? "Admin password" : "Create password"}</label><input id="admin-password" type="password" minlength="8" required autocomplete="${credential ? "current-password" : "new-password"}"></div>${credential ? "" : `<div class="field full"><label for="confirm-password">Confirm password</label><input id="confirm-password" type="password" minlength="8" required autocomplete="new-password"></div>`}`}<div class="field full"><div class="notice">${cloudLogin ? "Firebase Authentication protects this dashboard. Only accounts listed in the Firestore admins collection can manage content." : "This local password only gates the dashboard. It is not server-side authentication and cannot protect data from someone with access to this browser or its files."}</div></div><div class="field full"><div class="form-actions"><button class="button button-outline" type="button" id="back-store">Back to website</button><button class="button button-primary" type="submit">${cloudLogin ? "Sign in" : credential ? "Unlock dashboard" : "Create password"}</button></div></div></form></div></section>`;
-  $("#back-store").addEventListener("click", showStorefront);
+  $("#back-store").addEventListener("click", () => { window.location.href = "./index.html"; });
   $("#login-form").addEventListener("submit", async event => {
     event.preventDefault();
     try {
@@ -1905,7 +1905,7 @@ function validateProductImage(file) {
   return "";
 }
 
-$("#admin-entry").addEventListener("click", async () => {
+$("#admin-entry")?.addEventListener("click", async () => {
   if (adminUnlocked) return renderAdmin(currentPage);
   await showLogin();
 });
@@ -1921,8 +1921,8 @@ $$("[data-home]").forEach(link => link.addEventListener("click", event => {
     await setupFirebase();
     db = await openDatabase();
     await initialize();
-    bindShopControls();
-    await renderStorefront();
+if (window.location.pathname.endsWith("/admin.html")) await showLogin(); else bindShopControls();
+    if (!window.location.pathname.endsWith("/admin.html")) await renderStorefront();
   } catch (error) {
     console.error("Could not start Kalpavriksha Studio:", error);
     $("#storefront").innerHTML = `<section class="section"><div class="section-inner"><h1>We couldn't connect to the website data.</h1><p class="muted">${escapeHtml(error.message)} Check the Firebase web config, SDK network access, and Firestore read rules, then try again.</p></div></section>`;
