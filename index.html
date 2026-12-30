@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7F3E9">
+  <meta name="description" content="Thoughtfully handmade creations inspired by Indian heritage and timeless craftsmanship. Rooted in tradition, woven with love by Kalpavriksha Studio.">
+  <meta property="og:title" content="KALPAVRIKSHA STUDIO | Rooted in Tradition. Woven with Love.">
+  <meta property="og:description" content="Thoughtfully handmade creations inspired by Indian heritage and timeless craftsmanship.">
+  <meta property="og:type" content="website">
+  <title>KALPAVRIKSHA STUDIO | Rooted in Tradition. Woven with Love.</title>
+  <link rel="icon" type="image/png" href="assets/logo/kalpavriksha-favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=heritage-boutique-1">
+  <script src="firebase-config.js" defer></script>
+  <script src="app.js?v=heritage-boutique-1" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#" data-home><img class="brand-logo" data-brand-logo src="assets/logo/kalpavriksha-emblem.png" alt=""><span class="wordmark-name">KALPAVRIKSHA <small>STUDIO</small></span></a>
+    <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation"><span aria-hidden="true">☰</span></button>
+    <nav id="site-navigation" class="site-nav" aria-label="Main navigation">
+      <a href="#hero">Home</a><a href="#shop">Shop</a><a href="#collections">Collections</a><a href="#about">Our Story</a><a href="#contact">Contact</a><a class="button button-primary nav-order-link" href="#custom-orders">Custom Order</a>
+    </nav>
+    <div class="header-tools">
+      <button class="header-tool" id="search-toggle" type="button" aria-label="Search products"><span aria-hidden="true">⌕</span><small>Search</small></button>
+      <button class="header-tool" id="wishlist-open" type="button" aria-label="Open wishlist"><span aria-hidden="true">♡</span><small>Saved <b id="wishlist-count">0</b></small></button>
+      <button class="header-tool" id="cart-open" type="button" aria-label="Open shopping bag"><span aria-hidden="true">◇</span><small>Bag <b id="cart-count">0</b></small></button>
+      <button class="button button-outline admin-entry" id="admin-entry" type="button">Studio admin</button>
+    </div>
+  </header>
+  <form id="site-search" class="site-search" hidden role="search"><label class="sr-only" for="site-search-input">Search products</label><input id="site-search-input" type="search" placeholder="Search the collection"><button class="button button-primary button-small" type="submit">Search</button></form>
+  <main id="storefront"></main>
+  <main id="admin-app" class="admin-shell" hidden></main>
+  <dialog id="product-dialog" class="modal"></dialog>
+  <dialog id="product-detail-dialog" class="modal product-detail-dialog"></dialog>
+  <dialog id="shopping-dialog" class="modal shopping-dialog"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand"><a class="wordmark footer-wordmark" href="#" data-home><img class="brand-logo" data-brand-logo src="assets/logo/kalpavriksha-emblem.png" alt=""><span class="wordmark-name">KALPAVRIKSHA <small>STUDIO</small></span></a><p class="footer-tagline">ROOTED IN TRADITION. WOVEN WITH LOVE.</p></div>
+      <div><h2>Explore</h2><nav id="footer-navigation" aria-label="Footer navigation"></nav></div>
+      <div><h2>Collections</h2><nav id="footer-collections" aria-label="Footer collections"></nav></div>
+      <div><h2>Get in touch</h2><div id="footer-contact"></div><div id="footer-social" class="footer-social"></div></div>
+    </div>
+    <div class="footer-bottom"><span class="footer-copyright"></span><span>Handmade with intention.</span></div>
+  </footer>
+</body>
+</html>
